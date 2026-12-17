@@ -1,0 +1,38 @@
+{
+  "name": "civicbridge-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Citizen service and complaint management platform for Ghana's MMDAs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "npm run check",
+    "check": "node --check api/complaints/submit.js && node --check api/complaints/track.js && node --check api/complaints/faq.js && node --check api/complaints/classify.js && node --check api/staff/login.js && node --check api/staff/complaints.js && node --check api/management/summary.js && node --check api/management/classify.js && node --check lib/staffAuth.js && node --check lib/complaintClassification.js && node --check lib/geminiClassification.js && node --check lib/complaintSubmission.js && node --check public/js/app.js && node --check public/js/complaints.js && node --check public/js/tracking.js && node --check public/js/staff.js && node --check public/js/management.js && node --check public/js/faq.js && node --check public/js/config.js && node --check public/js/supabase.js",
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0"
+  },
+  "main": "index.js",
+  "directories": {
+    "lib": "lib",
+    "test": "tests"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AdamsOkyere/civicbridge-ai.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/AdamsOkyere/civicbridge-ai/issues"
+  },
+  "homepage": "https://github.com/AdamsOkyere/civicbridge-ai#readme",
+  "devDependencies": {
+    "vercel": "^69.1.0"
+  }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Staff workspace — CivicBridge AI</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/staff.js" defer></script>
+  </head>
+  <body>
+    <main class="dashboard-page">
+      <header class="dashboard-header">
+        <a class="brand" href="index.html"><span class="brand-name">CivicBridge <span>AI</span></span></a>
+        <button id="staff-logout" class="button button-secondary" type="button" hidden>Sign out</button>
+      </header>
+      <section class="dashboard-shell">
+        <div id="staff-login-panel">
+          <p class="eyebrow">Authorised access</p>
+          <h1>Department staff sign in</h1>
+          <form id="staff-login-form">
+            <div class="form-field"><label for="staff-email">Email</label><input id="staff-email" name="email" type="email" autocomplete="username" required></div>
+            <div class="form-field"><label for="staff-password">Password</label><input id="staff-password" name="password" type="password" autocomplete="current-password" required></div>
+            <p id="staff-login-error" class="form-alert" role="alert" hidden></p>
+            <button class="button button-primary" type="submit">Sign in</button>
+          </form>
+        </div>
+        <div id="staff-dashboard" hidden>
+          <div class="dashboard-heading"><div><p class="eyebrow">Staff workspace</p><h1>Department complaints</h1></div><button id="staff-refresh" class="button button-secondary" type="button">Refresh</button></div>
+          <div class="dashboard-filters">
+            <label>Search <input id="staff-search" type="search" placeholder="Reference, area or category"></label>
+            <label>Status <select id="staff-status"><option value="">All statuses</option><option>submitted</option><option>acknowledged</option><option>in_progress</option><option>awaiting_info</option><option>resolved</option><option>closed</option></select></label>
+            <label>From <input id="staff-from" type="date"></label>
+            <label>To <input id="staff-to" type="date"></label>
+          </div>
+          <p id="staff-error" class="form-alert" role="alert" hidden></p>
+          <div id="staff-complaints" class="dashboard-list"></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

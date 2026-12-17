@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102f43">
+    <meta name="robots" content="noindex">
+    <title>Track a complaint — CivicBridge AI</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/tracking.js" defer></script>
+    <script src="js/config.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <div class="preview-banner" role="status">Complaint tracking is available only when Supabase is configured.</div>
+    <main class="unavailable-page" id="main">
+      <a class="brand" href="index.html" aria-label="CivicBridge AI home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" focusable="false"><path d="M20 3 36 12v16l-16 9L4 28V12L20 3Z"></path><path d="M12 16h16M12 21h16M12 26h10"></path></svg>
+        </span>
+        <span class="brand-name">CivicBridge <span>AI</span></span>
+      </a>
+      <div class="unavailable-card">
+        <p class="eyebrow">Public status lookup</p>
+        <h1>Track a complaint</h1>
+        <form id="tracking-form" action="/api/complaints/track" method="post">
+          <div class="form-field">
+            <label for="referenceNumber">Complaint reference</label>
+            <input id="referenceNumber" name="referenceNumber" type="text" autocomplete="off" maxlength="27" required pattern="CB-[A-F0-9]{24}">
+          </div>
+          <p id="tracking-error" class="form-alert" role="alert" hidden></p>
+          <button class="button button-primary" type="submit">Track complaint</button>
+        </form>
+        <section id="tracking-result" hidden aria-live="polite">
+          <h2 id="tracking-status"></h2>
+          <dl>
+            <dt>Category</dt><dd id="tracking-category"></dd>
+            <dt>Location</dt><dd id="tracking-location"></dd>
+            <dt>Submitted</dt><dd id="tracking-created"></dd>
+          </dl>
+          <ol id="tracking-history"></ol>
+        </section>
+        <a class="text-link" href="index.html">Return to home <span aria-hidden="true">→</span></a>
+      </div>
+    </main>
+  </body>
+</html>

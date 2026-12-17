@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102f43">
+    <meta name="description" content="Submit a service complaint to the CivicBridge AI development platform.">
+    <title>Submit a complaint — CivicBridge AI</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/app.js" defer></script>
+    <script src="js/config.js" defer></script>
+    <script src="js/complaints.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <div class="preview-banner" role="status">
+      Development preview: submission is available only when this project is configured with Supabase.
+    </div>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="CivicBridge AI home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" focusable="false"><path d="M20 3 36 12v16l-16 9L4 28V12L20 3Z"></path><path d="M12 16h16M12 21h16M12 26h10"></path></svg>
+          </span>
+          <span class="brand-name">CivicBridge <span>AI</span></span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <span class="nav-toggle-label">Menu</span>
+          <span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="services.html">Services</a></li>
+            <li><a href="index.html#how-it-works">How it works</a></li>
+            <li><a href="index.html#faq">FAQs</a></li>
+            <li class="nav-mobile-action"><a href="track.html">Track a request</a></li>
+          </ul>
+          <a class="button button-small button-outline nav-desktop-action" href="track.html">Track a request</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow"><a href="index.html">Home</a><span aria-hidden="true"> / </span> Submit a complaint</p>
+          <h1>Tell us what needs attention.</h1>
+          <p>Share a service issue so it can be directed to the relevant team. An AI suggestion, when available, will not make official decisions.</p>
+        </div>
+      </section>
+
+      <section class="section complaint-section">
+        <div class="container complaint-layout">
+          <div class="complaint-form-wrap">
+            <div class="form-intro">
+              <p class="eyebrow">Complaint details</p>
+              <h2>What happened?</h2>
+              <p>Fields marked <span aria-hidden="true">*</span> are required.</p>
+            </div>
+
+            <noscript><p class="form-alert">Enable JavaScript to use the secure submission form. No information is collected while it is unavailable.</p></noscript>
+            <form id="complaint-form" action="/api/complaints/submit" method="post" hidden>
+              <div class="form-alert" id="form-error" role="alert" tabindex="-1" hidden></div>
+              <div class="form-field">
+                <label for="fullName">Full name <span aria-hidden="true">*</span></label>
+                <input id="fullName" name="fullName" type="text" autocomplete="name" maxlength="200" required>
+                <p class="field-error" data-error-for="fullName" hidden></p>
+              </div>
+
+              <fieldset class="contact-fieldset">
+                <legend>How can the team contact you? <span aria-hidden="true">*</span></legend>
+                <p class="field-hint">Provide a phone number or email address. You may provide both.</p>
+                <div class="contact-grid">
+                  <div class="form-field">
+                    <label for="phone">Phone number</label>
+                    <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="32" aria-describedby="contact-error">
+                    <p class="field-error" data-error-for="phone" hidden></p>
+                  </div>
+                  <div class="form-field">
+                    <label for="email">Email address</label>
+                    <input id="email" name="email" type="email" autocomplete="email" maxlength="320" aria-describedby="contact-error">
+                    <p class="field-error" data-error-for="email" hidden></p>
+                  </div>
+                </div>
+                <p class="field-error contact-error" id="contact-error" data-error-for="contact" hidden></p>
+              </fieldset>
+
+              <div class="form-field">
+                <label for="category">Service area <span aria-hidden="true">*</span></label>
+                <select id="category" name="category" required>
+                  <option value="">Select a service area</option>
+                  <option>Waste Management</option>
+                  <option>Works and Physical Planning</option>
+                  <option>Revenue and Finance</option>
+                  <option>Social Welfare</option>
+                  <option>Environmental Health</option>
+                  <option>Public Health</option>
+                  <option>Roads and Drainage</option>
+                  <option>Administration</option>
+                  <option>Other / Manual Review</option>
+                </select>
+                <p class="field-error" data-error-for="category" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label for="location">Community or location <span aria-hidden="true">*</span></label>
+                <input id="location" name="location" type="text" autocomplete="address-level3" maxlength="500" required>
+                <p class="field-error" data-error-for="location" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label for="description">Describe the issue <span aria-hidden="true">*</span></label>
+                <textarea id="description" name="description" rows="6" maxlength="10000" required aria-describedby="description-hint"></textarea>
+                <p class="field-hint" id="description-hint">Avoid including passwords, payment details or sensitive information about another person.</p>
+                <p class="field-error" data-error-for="description" hidden></p>
+              </div>
+
+              <div class="form-field">
+                <label for="attachment">Attachment <span class="optional-label">(optional)</span></label>
+                <input id="attachment" name="attachment" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" aria-describedby="attachment-hint">
+                <p class="field-hint" id="attachment-hint">PDF, PNG or JPEG only · Maximum 2 MB. Images and documents are stored privately.</p>
+                <p class="field-error" data-error-for="attachment" hidden></p>
+              </div>
+
+              <div class="privacy-note">
+                <span aria-hidden="true">i</span>
+                <p>Your contact information and complaint are shared with authorised staff handling the request. This preview is not an emergency service.</p>
+              </div>
+              <button class="button button-primary submit-button" type="submit">
+                <span data-submit-label>Submit complaint</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </form>
+
+            <section class="submission-success" id="submission-success" aria-labelledby="success-title" tabindex="-1" hidden>
+              <span class="success-mark" aria-hidden="true">✓</span>
+              <p class="eyebrow">Submission received</p>
+              <h2 id="success-title">Your complaint has been submitted.</h2>
+              <p class="success-copy">Save this reference number. You will need it to track progress.</p>
+              <div class="reference-box">
+                <span>Complaint reference</span>
+                <code id="reference-number"></code>
+                <button class="button button-secondary copy-button" id="copy-reference" type="button">Copy reference</button>
+              </div>
+              <p class="attachment-warning" id="attachment-warning" role="status" hidden>The complaint was saved, but the attachment could not be uploaded.</p>
+              <p class="copy-status" id="copy-status" aria-live="polite"></p>
+              <a class="text-link" href="index.html">Return to home <span aria-hidden="true">→</span></a>
+            </section>
+          </div>
+
+          <aside class="complaint-aside">
+            <div class="aside-card">
+              <span class="aside-icon" aria-hidden="true">01</span>
+              <h2>What happens next?</h2>
+              <p>Your complaint is saved with the status <strong>Submitted</strong>. A department recommendation, if available, is advisory and can be reviewed by staff.</p>
+            </div>
+            <div class="aside-card aside-card-muted">
+              <span class="aside-icon aside-icon-muted" aria-hidden="true">02</span>
+              <h2>Keep your reference safe</h2>
+              <p>The reference number is the key for public tracking. Do not share it publicly.</p>
+            </div>
+            <a class="aside-link" href="services.html">Not sure which area? Explore service areas <span aria-hidden="true">→</span></a>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-bottom footer-bottom-simple">
+        <a href="index.html">CivicBridge AI</a>
+        <p>Development preview · Do not use for emergencies.</p>
+      </div>
+    </footer>
+  </body>
+</html>

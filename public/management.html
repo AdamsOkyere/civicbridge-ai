@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Management overview — CivicBridge AI</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/management.js" defer></script>
+  </head>
+  <body>
+    <main class="dashboard-page">
+      <header class="dashboard-header">
+        <a class="brand" href="index.html"><span class="brand-name">CivicBridge <span>AI</span></span></a>
+        <button id="management-logout" class="button button-secondary" type="button" hidden>Sign out</button>
+      </header>
+      <section class="dashboard-shell">
+        <div id="management-login-panel">
+          <p class="eyebrow">Authorised access</p>
+          <h1>Management sign in</h1>
+          <form id="management-login-form">
+            <div class="form-field"><label for="management-email">Email</label><input id="management-email" name="email" type="email" autocomplete="username" required></div>
+            <div class="form-field"><label for="management-password">Password</label><input id="management-password" name="password" type="password" autocomplete="current-password" required></div>
+            <p id="management-login-error" class="form-alert" role="alert" hidden></p>
+            <button class="button button-primary" type="submit">Sign in</button>
+          </form>
+        </div>
+        <div id="management-dashboard" hidden>
+          <div class="dashboard-heading"><div><p class="eyebrow">Management overview</p><h1>Complaint activity</h1></div><button id="management-refresh" class="button button-secondary" type="button">Refresh</button></div>
+          <div class="dashboard-filters">
+            <label>From <input id="management-from" type="date"></label>
+            <label>To <input id="management-to" type="date"></label>
+          </div>
+          <p id="management-error" class="form-alert" role="alert" hidden></p>
+          <div id="management-counts" class="metric-grid"></div>
+          <h2>Complaints by department</h2>
+          <div id="management-departments" class="dashboard-list"></div>
+          <h2>Complaints by category</h2>
+          <div id="management-categories" class="dashboard-list"></div>
+          <h2>Frequently reported locations</h2>
+          <div id="management-locations" class="dashboard-list"></div>
+          <h2>Classification and routing</h2>
+          <div id="management-recent" class="dashboard-list"></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
